@@ -87,7 +87,7 @@ class MenuBlock
      */
     public function returnBlock(): string
     {
-        return Twig::render('@GCMenu/menu_block.twig', [
+        return Twig::renderMenu('menu_block.twig', [
             'html'  => $this->html,
             'links' => $this->links,
         ]);

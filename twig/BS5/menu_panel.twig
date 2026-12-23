@@ -1,0 +1,14 @@
+{% for block in blocks %}
+    <div class="col-sm-{{ column_width }}">
+        {% if not slim and block.name != 'Spacer' and block.obj.wrap %}
+            <div class="card h-100">
+                <div class="card-header"><div class="h6 mb-0">{{ block.name|raw }}</div></div>
+                <div class="card-body">
+        {% endif %}
+        {{ block.obj.returnBlock()|raw }}
+        {% if not slim and block.name != 'Spacer' and block.obj.wrap %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endfor %}

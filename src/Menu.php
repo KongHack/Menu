@@ -8,6 +8,24 @@ use GCWorld\Menu\Core\Twig;
  */
 class Menu
 {
+    public const MENU_MODE_BOOTSTRAP_3 = 'BS3';
+    public const MENU_MODE_BOOTSTRAP_5 = 'BS5';
+
+    private static string $menuMode = self::MENU_MODE_BOOTSTRAP_3;
+
+    public static function getMenuMode(): string
+    {
+        return self::$menuMode;
+    }
+
+    public static function setMenuMode(string $mode): void
+    {
+        if (!in_array($mode, Twig::TWIG_NAMESPACES, true)) {
+            throw new \InvalidArgumentException('Unsupported menu mode: '.$mode);
+        }
+        self::$menuMode = $mode;
+    }
+
     protected const ELEMENT_LINK        = 'L';
     protected const ELEMENT_DROP_NORMAL = 'D';
     protected const ELEMENT_DROP_WIDE   = 'W';
@@ -174,7 +192,7 @@ class Menu
      */
     public function returnMenu(): string
     {
-        return Twig::render('@GCMenu/menu.twig', [
+        return Twig::renderMenu('menu.twig', [
             'menu_title'           => $this->menuTitle,
             'menu_logo'            => $this->menuLogo,
             'menu_url'             => $this->menuUrl,
@@ -191,7 +209,7 @@ class Menu
      */
     public function renderElements(): string
     {
-        return Twig::render('@GCMenu/menu_elements.twig', [
+        return Twig::renderMenu('menu_elements.twig', [
             'menu_elements' => $this->menuElements,
             'types'         => [
                 'link'        => self::ELEMENT_LINK,

@@ -82,7 +82,13 @@ class DropDownNotices
      */
     public function render(): string
     {
-        return Twig::render('@GCMenu/drop_down_notices.twig', [
+        return $this->renderAligned(false);
+    }
+
+    public function renderAligned(bool $right): string
+    {
+        return Twig::renderMenu('drop_down_notices.twig', [
+            'right' => $right,
             'id'    => $this->id,
             'items' => $this->items,
             'empty' => $this->empty,

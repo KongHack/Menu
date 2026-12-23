@@ -51,7 +51,7 @@ class MenuPanel
     {
         $columnWidth = empty($this->blocks) ? 12 : floor(12/count($this->blocks));
 
-        return Twig::render('@GCMenu/menu_panel.twig', [
+        return Twig::renderMenu('menu_panel.twig', [
             'blocks'       => $this->blocks,
             'slim'         => $slim,
             'column_width' => $columnWidth,

@@ -19,7 +19,7 @@ final class TwigTest extends TestCase
         Twig::mapAll($twig);
 
         self::assertSame(
-            [dirname(__DIR__, 2).DIRECTORY_SEPARATOR.'twig'],
+            [dirname(__DIR__, 2).DIRECTORY_SEPARATOR.'twig/BS3'],
             $loader->getPaths(Twig::TWIG_NAMESPACE),
         );
     }
@@ -54,11 +54,19 @@ final class TwigTest extends TestCase
         ];
 
         foreach ($templates as $template) {
-            self::assertFileExists($templateDirectory.DIRECTORY_SEPARATOR.$template);
-            self::assertSame(
-                '@GCMenu/'.$template,
-                Twig::get()->load('@GCMenu/'.$template)->getTemplateName(),
-            );
+            foreach (['BS3', 'BS5'] as $mode) {
+                $name = "@GCMenu_{$mode}/$template";
+                self::assertSame(
+                    "$templateDirectory/$mode/$template",
+                    Twig::get()->load($name)->getSourceContext()->getPath(),
+                );
+            }
+            foreach ([$template, '@GCMenu/'.$template] as $legacyName) {
+                self::assertSame(
+                    "$templateDirectory/BS3/$template",
+                    Twig::get()->load($legacyName)->getSourceContext()->getPath(),
+                );
+            }
         }
     }
 }

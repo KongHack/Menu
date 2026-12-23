@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        {% if brand_override is not null %}
+            {{ brand_override|raw }}
+        {% else %}
+            <a class="navbar-brand" href="{{ menu_url|raw }}">
+                {% if navbar_brand_overlay is not empty %}
+                    <span class="gc-navbar-brand">
+                        <img src="{{ menu_logo|raw }}" alt="{{ menu_title|raw }}">
+                        <span class="gc-navbar-brand-overlay">{{ navbar_brand_overlay|raw }}</span>
+                    </span>
+                {% else %}
+                    <img src="{{ menu_logo|raw }}" alt="{{ menu_title|raw }}">
+                {% endif %}
+            </a>
+        {% endif %}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bs-example-navbar-collapse-1"
+                aria-controls="bs-example-navbar-collapse-1" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            {% if google_search_url is not empty %}
+                <form class="d-flex me-lg-3" role="search" action="{{ google_search_url|raw }}" id="cse-search-box">
+                    <input type="hidden" name="cof" value="FORID:10">
+                    <input type="hidden" name="ie" value="UTF-8">
+                    <input type="hidden" name="sa" value="Search">
+                    <div class="input-group">
+                        <input type="search" class="form-control ui-autocomplete-input" aria-label="Search" placeholder="Search" name="q" id="header_search" autocomplete="off">
+                        <button class="btn btn-outline-secondary" type="submit">Search</button>
+                    </div>
+                </form>
+            {% elseif search_form is not empty %}
+                {{ search_form|raw }}
+            {% endif %}
+            {{ elements|raw }}
+        </div>
+    </div>
+</nav>

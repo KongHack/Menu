@@ -1,0 +1,9 @@
+{% set variant = class == 'default' ? 'secondary' : class %}
+<p class="mb-2">
+    {% if panel_loader is null %}
+        <a href="{{ url|raw }}" class="btn btn-{{ variant|raw }} w-100{% if not ajaxy %} no-ajaxy{% endif %}"{% if click is not empty %} onclick="{{ click_raw|default(click)|e('html') }}"{% endif %}{% if new_window %} target="_blank"{% endif %}>{{ name|raw }}</a>
+    {% else %}
+        <button type="button" class="btn btn-{{ variant|raw }} w-100 no-ajaxy" aria-controls="MENU_{{ panel_loader|e('html') }}"
+                onclick="event.stopPropagation(); for (const panel of this.closest('.dropdown-menu').children) { panel.style.display = panel.id === this.getAttribute('aria-controls') ? '' : 'none'; }">{{ name|raw }}</button>
+    {% endif %}
+</p>

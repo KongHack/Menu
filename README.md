@@ -7,7 +7,7 @@
 ![Packagist](https://img.shields.io/packagist/v/gcworld/menu.svg)
 ![GitHub](https://img.shields.io/github/tag/konghack/menu.svg)
 
-GCWorld Menu is a PHP library for building Bootstrap 3 navigation bars. It
+GCWorld Menu is a PHP library for building Bootstrap 3 and 5 navigation bars. It
 supports left- and right-aligned links, standard and full-width dropdowns,
 notification menus, panel grids, and application-supplied HTML.
 
@@ -26,12 +26,28 @@ responsibility through the `.gc-navbar-brand-overlay` class.
 - PHP 8.4 or newer
 - Composer 2
 - Twig 3
-- A consumer-provided Bootstrap 3 frontend stack
+- Bootstrap CSS and JavaScript supplied by the application
 
-Rendered dropdowns use Bootstrap 3 markup and classes from the Yamm mega-menu
-pattern. Interactive dropdowns and panel transitions require Bootstrap's
-JavaScript and jQuery. The consuming application is responsible for loading
-those browser dependencies and any icon styles used in menu content.
+## Choosing a Bootstrap version
+
+Bootstrap 3 is the default and uses the existing Yamm markup and jQuery panel
+transitions. For Bootstrap 5, load Bootstrap 5 CSS and the Bootstrap JavaScript
+bundle and set the mode before rendering:
+
+```php
+use GCWorld\Menu\Menu;
+
+Menu::setMenuMode(Menu::MENU_MODE_BOOTSTRAP_5);
+```
+
+The setting applies to all menus and nested components at render time. In
+long-running workers, set it for each request. Use `Menu::MENU_MODE_BOOTSTRAP_3`
+to switch back. Unsupported modes throw `InvalidArgumentException`.
+
+The BS5 navbar expands at the large breakpoint. Wide dropdowns use Bootstrap
+positioning and panel buttons switch views with native JavaScript. Choose a
+visible starting panel with `setDefault()`. Supply theme-compatible markup for
+custom HTML, search forms, and icons.
 
 ## Installation
 
@@ -139,9 +155,10 @@ use GCWorld\Menu\Core\Twig as MenuTwig;
 MenuTwig::mapAll($twigEnvironment);
 ```
 
-This adds the package's `twig/` directory under the `@GCMenu` namespace. Menu's
-public rendering methods use those templates internally; PHP classes prepare
-the render context and retain the existing object-building API.
+The parallel `twig/BS3/` and `twig/BS5/` trees are registered as
+`@GCMenu_BS3` and `@GCMenu_BS5`. Existing `@GCMenu` paths still resolve to BS3.
+When rendering templates directly, set the matching menu mode as well because
+nested components render through PHP.
 
 ## Custom content and search
 

@@ -51,7 +51,7 @@ class DropDownNormal
      */
     public function returnPanels(): string
     {
-        return Twig::render('@GCMenu/drop_down_normal.twig', [
+        return Twig::renderMenu('drop_down_normal.twig', [
             'panels' => $this->panels,
             'class'  => $this->getPanelClass(),
         ]);

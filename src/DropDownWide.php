@@ -52,7 +52,7 @@ class DropDownWide
      */
     public function returnPanels(): string
     {
-        return Twig::render('@GCMenu/drop_down_wide.twig', [
+        return Twig::renderMenu('drop_down_wide.twig', [
             'id'      => $this->id,
             'html'    => $this->html,
             'panels'  => $this->panels,

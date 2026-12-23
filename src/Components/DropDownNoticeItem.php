@@ -126,7 +126,7 @@ class DropDownNoticeItem
      */
     public function getHtml(): string
     {
-        return Twig::render('@GCMenu/components/drop_down_notice_item.twig', [
+        return Twig::renderMenu('components/drop_down_notice_item.twig', [
             'icon'       => $this->icon,
             'class'      => $this->class,
             'message'    => $this->message,

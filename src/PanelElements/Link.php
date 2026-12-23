@@ -150,10 +150,11 @@ class Link
             $panelClass = $this->getParent()->getParent()->getParent()->getPanelClass();
         }
 
-        return Twig::render('@GCMenu/panel_elements/link.twig', [
+        return Twig::renderMenu('panel_elements/link.twig', [
             'url'          => $this->url,
             'name'         => $this->name,
             'class'        => $this->class,
+            'click_raw'    => $this->click,
             'click'        => $this->click === null ? null : addslashes($this->click),
             'new_window'   => $this->newWindow,
             'ajaxy'        => $this->ajaxy,

@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased](https://github.com/KongHack/Menu)
 
 
+## [2.1.0](https://github.com/KongHack/Menu/releases/tag/2.1.0)
+- Bootstrap 5 Support
+
+
+
 ## [2.0.1](https://github.com/KongHack/Menu/releases/tag/2.0.1)
 - New Navbar Brand Overlay feature
 

@@ -1,0 +1,31 @@
+{% for alignment in ['L', 'R'] %}
+    {% if menu_elements[alignment] is defined %}
+        <ul class="navbar-nav{% if alignment == 'R' %} ms-auto{% endif %}">
+            {% for element_id, element in menu_elements[alignment] %}
+                {% if element.type == types.link %}
+                    <li class="nav-item" id="{{ element_id|raw }}">
+                        <a href="{{ element.url|raw }}" class="nav-link{% if element.new_win %} no-ajaxy{% endif %}"{% if element.new_win %} target="_blank"{% endif %}>{{ element.title|raw }}</a>
+                    </li>
+                {% elseif element.type == types.html %}
+                    {{ element.html|raw }}
+                {% else %}
+                    {% set wide = element.type in [types.drop_wide, types.drop_html] %}
+                    <li class="nav-item dropdown{% if wide %} position-static{% endif %}" id="{{ element_id|raw }}">
+                        <button type="button" class="nav-link dropdown-toggle btn" data-bs-toggle="dropdown" aria-expanded="false">{{ element.title|raw }}</button>
+                        {% if element.type == types.drop_notice %}
+                            {{ element.obj.renderAligned(element.right)|raw }}
+                        {% else %}
+                            <div class="dropdown-menu p-3{% if wide %} w-100 start-0{% elseif element.right %} dropdown-menu-end{% endif %}">
+                                {% if element.type == types.drop_html %}
+                                    {{ element.obj.HTML|raw }}
+                                {% else %}
+                                    {{ element.obj.returnPanels()|raw }}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endfor %}

@@ -1,6 +1,7 @@
 <?php
 namespace GCWorld\Menu\Core;
 
+use GCWorld\Menu\Menu;
 use Twig\Environment;
 use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
@@ -13,6 +14,16 @@ use Twig\Loader\FilesystemLoader;
 class Twig
 {
     public const TWIG_NAMESPACE = 'GCMenu';
+    public const TWIG_NAMESPACES = [Menu::MENU_MODE_BOOTSTRAP_3, Menu::MENU_MODE_BOOTSTRAP_5];
+
+    /** @param array<string,mixed> $context */
+    public static function renderMenu(string $template, array $context): string
+    {
+        $mode = Menu::getMenuMode();
+        $namespace = $mode === Menu::MENU_MODE_BOOTSTRAP_3 ? self::TWIG_NAMESPACE : self::TWIG_NAMESPACE.'_'.$mode;
+
+        return self::render('@'.$namespace.'/'.$template, $context);
+    }
 
     protected static ?Environment $twig = null;
     protected static ?FilesystemLoader $loader = null;
@@ -24,7 +35,11 @@ class Twig
      */
     public static function attachPath(FilesystemLoader $filesystem): void
     {
-        $filesystem->addPath(self::getTwigDir(), self::TWIG_NAMESPACE);
+        $root = self::getTwigDir().DIRECTORY_SEPARATOR;
+        $filesystem->addPath($root.Menu::MENU_MODE_BOOTSTRAP_3, self::TWIG_NAMESPACE);
+        foreach (self::TWIG_NAMESPACES as $mode) {
+            $filesystem->addPath($root.$mode, self::TWIG_NAMESPACE.'_'.$mode);
+        }
     }
 
     /**
@@ -64,6 +79,7 @@ class Twig
     {
         if (null == self::$loader) {
             $loader       = new FilesystemLoader(self::getTwigDir());
+            $loader->addPath(self::getTwigDir().DIRECTORY_SEPARATOR.Menu::MENU_MODE_BOOTSTRAP_3);
             self::$loader = $loader;
         }
 
