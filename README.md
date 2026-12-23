@@ -19,7 +19,7 @@ the shared overlay positioning. Visual styling remains the application's
 responsibility through the `.gc-navbar-brand-overlay` class.
 
 ### Version
-2.0.1
+2.1.0
 
 ## Requirements
 
